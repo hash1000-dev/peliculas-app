@@ -1,0 +1,26 @@
+### Health
+GET http://localhost:3000/health
+
+### Listar películas
+GET http://localhost:3000/api/peliculas
+
+### Crear película
+POST http://localhost:3000/api/peliculas
+Content-Type: application/json
+
+{
+    "nombre": "Película",
+    "duracion": 120,
+    "genero_id": 0
+}
+
+### Listar géneros
+GET http://localhost:3000/api/generos
+
+### Crear género
+GET http://localhost:3000/api/generos
+Content-Type: application/json
+
+{
+    "name": "Terror"
+}
