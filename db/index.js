@@ -8,6 +8,7 @@ export const pool = new Pool({
 
 export async function initDb() {
     await pool.query(`
+        
         CREATE TABLE IF NOT EXISTS generos (
             id SERIAL PRIMARY KEY,
             nombre TEXT NOT NULL

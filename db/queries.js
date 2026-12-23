@@ -32,7 +32,7 @@ export async function agregarGenero({ nombre }) {
     const { rows } = await pool.query(`
         INSERT INTO generos (nombre)
         VALUES ($1)
-        RETURNING nombre`, [nombre]
+        RETURNING id, nombre`, [nombre]
     );
     return rows[0];
 }

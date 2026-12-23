@@ -12,8 +12,8 @@ router.post('/', async (req, res) => {
 
     if (!nombre) return res.status(400).json({ error: 'El nombre es obligatorio' });
 
-    await q.agregarGenero({ nombre });
-    res.status(201).json({ message: 'Género agregado.' });
-})
+    const genero = await q.agregarGenero({ nombre });
+    res.status(201).json(genero);
+});
 
 export default router;

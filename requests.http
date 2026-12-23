@@ -9,18 +9,18 @@ POST http://localhost:3000/api/peliculas
 Content-Type: application/json
 
 {
-    "nombre": "Película",
+    "nombre": "Actividad Paranormal",
     "duracion": 120,
-    "genero_id": 0
+    "genero_id": 1 
 }
 
 ### Listar géneros
 GET http://localhost:3000/api/generos
 
 ### Crear género
-GET http://localhost:3000/api/generos
+POST http://localhost:3000/api/generos
 Content-Type: application/json
 
 {
-    "name": "Terror"
+    "nombre": "Misterio y Crimen"
 }
