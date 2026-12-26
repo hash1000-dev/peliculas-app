@@ -16,7 +16,7 @@ export async function initDb() {
         
         CREATE TABLE IF NOT EXISTS peliculas (
             id SERIAL PRIMARY KEY,
-            nombre TEXT NOT NULL,
+            titulo TEXT NOT NULL,
             duracion INTEGER NOT NULL,
             genero_id INTEGER NOT NULL REFERENCES generos(id)
         );

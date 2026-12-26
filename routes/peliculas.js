@@ -8,13 +8,18 @@ router.get('/', async (req, res) => {
 });
 
 router.post('/', async (req, res) => {
-    const { nombre, duracion, genero_id } = req.body;
+    const { titulo, duracion, genero_id } = req.body;
 
-    if (!nombre || !duracion || !genero_id) {
+    if (!titulo || !duracion || !genero_id) {
         return res.status(400).json({ error: 'Faltan campos' });
     }
 
-    res.status(201).json(await q.agregarPelicula({ nombre, duracion, genero_id }));
+    res.status(201).json(await q.agregarPelicula({ titulo, duracion, genero_id }));
+});
+
+router.delete('/:id', async (req, res) => {
+    await q.eliminarPelicula(Number(req.params.id));
+    res.status(201).json({ message: 'Película eliminada' }).end();
 });
 
 export default router;

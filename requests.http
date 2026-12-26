@@ -14,6 +14,9 @@ Content-Type: application/json
     "genero_id": 1 
 }
 
+### Eliminar película
+DELETE http://localhost:3000/api/peliculas/1
+
 ### Listar géneros
 GET http://localhost:3000/api/generos
 
@@ -24,3 +27,6 @@ Content-Type: application/json
 {
     "nombre": "Misterio y Crimen"
 }
+
+### Eliminar género
+DELETE http://localhost:3000/api/generos/3

@@ -3,20 +3,28 @@ import { pool } from './index.js';
 // Películas
 export async function listarPeliculas() {
     const { rows } = await pool.query(`
-        SELECT p.id, p.nombre, p.duracion, g.nombre AS nombre_genero
+        SELECT p.id, p.titulo, p.duracion, g.nombre AS nombre_genero
         FROM peliculas p
         JOIN generos g ON p.genero_id = g.id`
     );
     return rows;
 }
 
-export async function agregarPelicula({ nombre, duracion, genero_id }) {
+export async function agregarPelicula({ titulo, duracion, genero_id }) {
     const { rows } = await pool.query(`
-        INSERT INTO peliculas (nombre, duracion, genero_id)
+        INSERT INTO peliculas (titulo, duracion, genero_id)
         VALUES ($1, $2, $3)
-        RETURNING id, nombre, duracion, genero_id`, [nombre, duracion, genero_id]
+        RETURNING id, titulo, duracion, genero_id`, [titulo, duracion, genero_id]
     );
     return rows[0];
+}
+
+export async function eliminarPelicula(id) {
+    const { rowCount } = await pool.query(`
+        DELETE FROM peliculas
+        WHERE id = $1`, [id]
+    );
+    return rowCount; 
 }
 
 // Géneros
@@ -35,4 +43,12 @@ export async function agregarGenero({ nombre }) {
         RETURNING id, nombre`, [nombre]
     );
     return rows[0];
+}
+
+export async function eliminarGenero(id) {
+    const { rowCount } = await pool.query(`
+        DELETE FROM generos
+        WHERE id = $1`, [id]
+    );
+    return rowCount;
 }

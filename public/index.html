@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="main">
+        <form id="form-agregar-pelicula">
+            <h2>Agregar película</h2>
+            <input type="text" id="input-titulo" placeholder="Título">
+            <input type="number" id="input-duracion" placeholder="Duración">
+            <select id="select-genero" required>
+                <option value="">Seleccioná el género</option>
+            </select>
+            <button type="submit">Agregar</button>
+        </form>
+        <ul id="lista-peliculas"></ul>
+    </main>
+    
+    <script src="script.js"></script>
+</body>
+</html>

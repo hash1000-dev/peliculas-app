@@ -16,4 +16,9 @@ router.post('/', async (req, res) => {
     res.status(201).json(genero);
 });
 
+router.delete('/:id', async (req, res) => {
+    await q.eliminarGenero(Number(req.params.id));
+    res.status(201).json({ message: 'Género eliminado '}).end();
+});
+
 export default router;
