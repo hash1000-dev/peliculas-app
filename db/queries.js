@@ -16,9 +16,8 @@ export async function listarPeliculas() {
 
 export async function obtenerPelicula(id) {
     const { rows } = await pool.query(`
-        SELECT p.id, p.titulo, p.duracion, g.nombre AS genero_nombre
-        FROM peliculas p
-        JOIN generos g ON p.genero_id = g.id
+        SELECT id, titulo, duracion, genero_id
+        FROM peliculas
         WHERE id = $1`, [id]
     );
     return rows[0];
@@ -35,10 +34,12 @@ export async function agregarPelicula({ titulo, duracion, genero_id }) {
 
 export async function editarPelicula(id, {titulo, duracion, genero_id}) {
     const { rows } = await pool.query(`
-        UPDATE SET titulo = $1, duracion = $2, genero_id = $3
-        WHERE id = $4`, [titulo, duracion, genero_id, id]
+        UPDATE peliculas 
+        SET titulo = $1, duracion = $2, genero_id = $3
+        WHERE id = $4
+        RETURNING id, titulo, duracion, genero_id`, [titulo, duracion, genero_id, id]
     );
-    return rows[0];
+    return rows[0] || null;
 }
 
 export async function eliminarPelicula(id) {

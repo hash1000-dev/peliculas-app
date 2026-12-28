@@ -1,3 +1,5 @@
+let idABuscar = null;
+
 // Agregar película
 const formAgregarPelicula = document.getElementById('form-agregar-pelicula');
 const selectGenero = document.getElementById('select-genero');
@@ -10,6 +12,7 @@ const formEditarPelicula = document.getElementById('form-editar-pelicula');
 const inputNuevoTitulo = document.getElementById('input-nuevo-titulo');
 const inputNuevaDuracion = document.getElementById('input-nueva-duracion');
 const selectNuevoGenero = document.getElementById('select-nuevo-genero');
+const guardarCambios = document.getElementById('guardar_cambios');
 
 // Agregar género
 const formAgregarGenero = document.getElementById('form-agregar-genero');
@@ -97,25 +100,46 @@ formAgregarGenero.addEventListener('click', async (e) => {
 
 listaPeliculas.addEventListener('click', async (e) => {
     const btn = e.target;
-    let id = null;
+    idABuscar = null;
 
     if (btn.className === 'btnEliminarPelicula') {
-        id = btn.dataset.id;
-        const res = await fetch(`/api/peliculas/${id}`, {
+        idABuscar = btn.dataset.id;
+        const res = await fetch(`/api/peliculas/${idABuscar}`, {
             method: 'DELETE'
         });
     }
     if (btn.className === 'btnEditarPelicula') {
         formEditarPelicula.classList.toggle('activo');
-        id = btn.dataset.id;
-        const peliculaAEditar = await fetch(`/api/peliculas/${id}`);
+        idABuscar = btn.dataset.id;
+        const res = await fetch(`/api/peliculas/${idABuscar}`);
+        const peliculaAEditar = await res.json(); 
 
-        inputNuevoTitulo.titulo = peliculaAEditar.titulo;
-        inputNuevaDuracion.titulo = peliculaAEditar.duracion;
+        inputNuevoTitulo.value = peliculaAEditar.titulo;
+        inputNuevaDuracion.value = peliculaAEditar.duracion;
         selectNuevoGenero.value = peliculaAEditar.genero_id;
     };
 
     await cargarPeliculas();
+});
+
+formEditarPelicula.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const peliculaActualizada = {
+        titulo: inputNuevoTitulo.value.trim(),
+        duracion: inputNuevaDuracion.value ? Number(inputNuevaDuracion.value) : null,
+        genero_id: selectNuevoGenero.value ? Number(selectNuevoGenero.value) : null 
+    }
+
+    const res = await fetch(`/api/peliculas/${idABuscar}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(peliculaActualizada)
+    });
+
+    await cargarPeliculas();
+    formEditarPelicula.classList.toggle('activo');
+    formEditarPelicula.reset();
 });
 
 (async () => {
