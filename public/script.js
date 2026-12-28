@@ -18,6 +18,9 @@ const guardarCambios = document.getElementById('guardar_cambios');
 const formAgregarGenero = document.getElementById('form-agregar-genero');
 const inputGenero = document.getElementById('input-genero');
 
+// Búsqueda y filtros
+const selectFiltrarPorGenero = document.getElementById('select-filtrar-por-genero');
+
 async function cargarGeneros() {
     const res = await fetch('/api/generos');
     const generos = await res.json();
@@ -27,12 +30,26 @@ async function cargarGeneros() {
         opt.value = g.id;
         opt.textContent = g.nombre;
         selectGenero.appendChild(opt);
+    });
+
+    generos.forEach(g => {
+        const opt = document.createElement('option');
+        opt.value = g.id;
+        opt.textContent = g.nombre;
         selectNuevoGenero.appendChild(opt);
+    });
+    generos.forEach(g => {
+        const opt = document.createElement('option');
+        opt.value = g.id;
+        opt.textContent = g.nombre;
+        selectFiltrarPorGenero.appendChild(opt);
     });
 }
 
-async function cargarPeliculas() {
-    const url = '/api/peliculas';
+async function cargarPeliculas(genero_id = null) {
+    // const url = '/api/peliculas';
+
+    const url = genero_id ? `/api/peliculas?genero_id=${encodeURIComponent(genero_id)}` : '/api/peliculas';
 
     const res = await fetch(url);
     const peliculas = await res.json();
@@ -107,8 +124,12 @@ listaPeliculas.addEventListener('click', async (e) => {
         const res = await fetch(`/api/peliculas/${idABuscar}`, {
             method: 'DELETE'
         });
-    }
-    if (btn.className === 'btnEditarPelicula') {
+
+        if (formEditarPelicula.classList.contains('activo')) {
+            formEditarPelicula.classList.toggle('activo');
+        }
+        formEditarPelicula.reset();
+    } else if (btn.className === 'btnEditarPelicula') {
         formEditarPelicula.classList.toggle('activo');
         idABuscar = btn.dataset.id;
         const res = await fetch(`/api/peliculas/${idABuscar}`);
@@ -119,7 +140,11 @@ listaPeliculas.addEventListener('click', async (e) => {
         selectNuevoGenero.value = peliculaAEditar.genero_id;
     };
 
-    await cargarPeliculas();
+    if (!selectFiltrarPorGenero.value) {
+        await cargarPeliculas();
+    } else {
+        await cargarPeliculas(selectFiltrarPorGenero.value);
+    }
 });
 
 formEditarPelicula.addEventListener('submit', async (e) => {
@@ -129,7 +154,7 @@ formEditarPelicula.addEventListener('submit', async (e) => {
         titulo: inputNuevoTitulo.value.trim(),
         duracion: inputNuevaDuracion.value ? Number(inputNuevaDuracion.value) : null,
         genero_id: selectNuevoGenero.value ? Number(selectNuevoGenero.value) : null 
-    }
+    };
 
     const res = await fetch(`/api/peliculas/${idABuscar}`, {
         method: 'PUT',
@@ -137,9 +162,21 @@ formEditarPelicula.addEventListener('submit', async (e) => {
         body: JSON.stringify(peliculaActualizada)
     });
 
-    await cargarPeliculas();
+    if (!res.ok) {
+        console.error('Error al actualizar:', res.status, await res.text());
+    }
+
+    if (!selectFiltrarPorGenero.value) {
+        await cargarPeliculas();
+    } else {
+        await cargarPeliculas(selectFiltrarPorGenero.value);
+    }
     formEditarPelicula.classList.toggle('activo');
     formEditarPelicula.reset();
+});
+
+selectFiltrarPorGenero.addEventListener('click', async (e) => {
+    await cargarPeliculas(selectFiltrarPorGenero.value);
 });
 
 (async () => {

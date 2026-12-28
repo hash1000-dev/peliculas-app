@@ -22,9 +22,22 @@ body {
     display: flex;
 }
 
-#lista-peliculas {
+/* #lista-peliculas {
     border: 1px solid red;
     overflow: auto;
+} */
+
+#lista-peliculas {
+    --item-height: 48px;
+    --gap: 8px;
+
+    display: grid;
+    grid-auto-rows: var(--item-height);
+    gap: var(--gap);
+
+    max-height:  calc(5 * var(--item-height) + 9 * var(--gap));
+    overflow-y: auto;
+    border: 1px solid black;
 }
 
 #contenedor1 {

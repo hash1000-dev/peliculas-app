@@ -8,6 +8,7 @@
 </head>
 <body>
     <main class="main">
+
         <div class="contenedor" id="contenedor1">
             <form class="form" id="form-agregar-pelicula">
                 <h2>Agregar película</h2>
@@ -24,8 +25,16 @@
                 <button type="submit">Agregar</button>
             </form>
         </div>
+
         <h2>Lista de Películas</h2>
+        <div class="contenedor" id="contenedor3">
+            <input type="text" id="input-buscar-pelicula" placeholder="Buscar...">
+            <select id="select-filtrar-por-genero">
+                <option value="">Filtrar por género</option>
+            </select>
+        </div>
         <ul id="lista-peliculas"></ul>
+
         <div class="contenedor" id="contenedor2">
             <!-- <h2>Editar Película</h2> -->
             <form class="form" id="form-editar-pelicula">
@@ -37,6 +46,7 @@
                 <button type="submit" id="guardar-cambios">Guardar cambios</button>
             </form>
         </div>
+
     </main>
     
     <script src="script.js"></script>

@@ -1,16 +1,34 @@
 import { pool } from './index.js';
 
 // Películas
-export async function listarPeliculas() {
-    const query = `
+// export async function listarPeliculas() {
+//     const query = `
+//         SELECT p.id, p.titulo, p.duracion,
+//         g.nombre AS genero_nombre
+//         FROM peliculas p
+//         JOIN generos g ON p.genero_id = g.id
+//     `;
+
+//     const { rows } = await pool.query(query);
+
+//     return rows;
+// }
+
+export async function listarPeliculas(genero_id = null) {
+    let query = `
         SELECT p.id, p.titulo, p.duracion,
         g.nombre AS genero_nombre
         FROM peliculas p
         JOIN generos g ON p.genero_id = g.id
     `;
+    const params = [];
 
-    const { rows } = await pool.query(query);
+    if (genero_id) {
+        query += ' WHERE g.id = $1';
+        params.push(genero_id);
+    }
 
+    const { rows } = await pool.query(query, params);
     return rows;
 }
 
