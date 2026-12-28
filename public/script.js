@@ -25,25 +25,35 @@ async function cargarGeneros() {
     const res = await fetch('/api/generos');
     const generos = await res.json();
 
-    generos.forEach(g => {
-        const opt = document.createElement('option');
-        opt.value = g.id;
-        opt.textContent = g.nombre;
-        selectGenero.appendChild(opt);
-    });
+    // generos.forEach(g => {
+    //     const opt = document.createElement('option');
+    //     opt.value = g.id;
+    //     opt.textContent = g.nombre;
+    //     selectGenero.appendChild(opt);
+    // });
+    // generos.forEach(g => {
+    //     const opt = document.createElement('option');
+    //     opt.value = g.id;
+    //     opt.textContent = g.nombre;
+    //     selectNuevoGenero.appendChild(opt);
+    // });
+    // generos.forEach(g => {
+    //     const opt = document.createElement('option');
+    //     opt.value = g.id;
+    //     opt.textContent = g.nombre;
+    //     selectFiltrarPorGenero.appendChild(opt);
+    // });
 
-    generos.forEach(g => {
-        const opt = document.createElement('option');
-        opt.value = g.id;
-        opt.textContent = g.nombre;
-        selectNuevoGenero.appendChild(opt);
-    });
-    generos.forEach(g => {
-        const opt = document.createElement('option');
-        opt.value = g.id;
-        opt.textContent = g.nombre;
-        selectFiltrarPorGenero.appendChild(opt);
-    });
+    const selects = document.querySelectorAll('select');
+
+    selects.forEach(select => {
+        generos.forEach(g => {
+            const opt = document.createElement('option');
+            opt.value = g.id;
+            opt.textContent = g.nombre;
+            select.appendChild(opt);
+        });
+    })
 }
 
 async function cargarPeliculas(genero_id = null) {
