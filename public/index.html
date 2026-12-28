@@ -8,16 +8,34 @@
 </head>
 <body>
     <main class="main">
-        <form id="form-agregar-pelicula">
-            <h2>Agregar película</h2>
-            <input type="text" id="input-titulo" placeholder="Título">
-            <input type="number" id="input-duracion" placeholder="Duración">
-            <select id="select-genero" required>
-                <option value="">Seleccioná el género</option>
-            </select>
-            <button type="submit">Agregar</button>
-        </form>
+        <div class="contenedor" id="contenedor1">
+            <form class="form" id="form-agregar-pelicula">
+                <h2>Agregar película</h2>
+                <input type="text" id="input-titulo" placeholder="Título">
+                <input type="number" id="input-duracion" placeholder="Duración">
+                <select id="select-genero" required>
+                    <option value="">Seleccioná el género</option>
+                </select>
+                <button type="submit">Agregar</button>
+            </form>
+            <form id="form-agregar-genero">
+                <h2>Agregar género</h2>
+                <input type="text" id="input-genero" placeholder="Género">
+                <button type="submit">Agregar</button>
+            </form>
+        </div>
+        <h2>Lista de Películas</h2>
         <ul id="lista-peliculas"></ul>
+        <div class="contenedor" id="contenedor2">
+            <form class="form" id="form-editar-pelicula">
+                <input type="text" id="input-nuevo-titulo" placeholder="">
+                <input type="number" id="input-nueva-duracion" placeholder="">
+                <select id="select-nuevo-genero" required>
+                    <option value="">Seleccioná el género</option>
+                </select>
+                <button type="submit">Guardar cambios</button>
+            </form>
+        </div>
     </main>
     
     <script src="script.js"></script>

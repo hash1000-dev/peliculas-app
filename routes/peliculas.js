@@ -7,6 +7,10 @@ router.get('/', async (req, res) => {
     res.json(await q.listarPeliculas());
 });
 
+router-get('/:id', async (req, res) => {
+    res.json(await q.obtenerPelicula(Number(req.params.id)));
+});
+
 router.post('/', async (req, res) => {
     const { titulo, duracion, genero_id } = req.body;
 

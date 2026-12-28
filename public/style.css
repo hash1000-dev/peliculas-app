@@ -3,7 +3,7 @@ body {
     margin: 0;
 }
 
-#form-agregar-pelicula {
+.form {
     display: flex;
     flex-direction: column;
     width: max-content;
@@ -16,4 +16,10 @@ body {
 
 #lista-peliculas {
     border: 1px solid red;
+    overflow: auto;
+}
+
+#contenedor1 {
+    display: flex;
+    gap: 25%;
 }

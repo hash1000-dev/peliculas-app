@@ -2,12 +2,26 @@ import { pool } from './index.js';
 
 // Películas
 export async function listarPeliculas() {
-    const { rows } = await pool.query(`
-        SELECT p.id, p.titulo, p.duracion, g.nombre AS nombre_genero
+    const query = `
+        SELECT p.id, p.titulo, p.duracion,
+        g.nombre AS genero_nombre
         FROM peliculas p
-        JOIN generos g ON p.genero_id = g.id`
-    );
+        JOIN generos g ON p.genero_id = g.id
+    `;
+
+    const { rows } = await pool.query(query);
+
     return rows;
+}
+
+export async function obtenerPelicula(id) {
+    const { rows } = await pool.query(`
+        SELECT p.id, p.titulo, p.duracion, g.nombre AS genero_nombre
+        FROM peliculas p
+        JOIN generos g ON p.genero_id = g.id
+        WHERE id = $1`, [id]
+    );
+    return rows[0];
 }
 
 export async function agregarPelicula({ titulo, duracion, genero_id }) {
@@ -15,6 +29,14 @@ export async function agregarPelicula({ titulo, duracion, genero_id }) {
         INSERT INTO peliculas (titulo, duracion, genero_id)
         VALUES ($1, $2, $3)
         RETURNING id, titulo, duracion, genero_id`, [titulo, duracion, genero_id]
+    );
+    return rows[0];
+}
+
+export async function editarPelicula(id, {titulo, duracion, genero_id}) {
+    const { rows } = await pool.query(`
+        UPDATE SET titulo = $1, duracion = $2, genero_id = $3
+        WHERE id = $4`, [titulo, duracion, genero_id, id]
     );
     return rows[0];
 }
